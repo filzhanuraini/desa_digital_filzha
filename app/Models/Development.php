@@ -6,5 +6,21 @@ use Illuminate\Database\Eloquent\Model;
 
 class Development extends Model
 {
-    //
+    use SofDeletes, UUID;
+
+    protected $fillable = [
+        'thumbnail',
+        'name',
+        'description',
+        'person_in_charge',
+        'start_date',
+        'end_date',
+        'amount',
+        'status'
+    ];
+
+    public function developmentApplicants()
+    {
+        return $this->hasMany(DevelopmentApplicant::class);
+    }
 }

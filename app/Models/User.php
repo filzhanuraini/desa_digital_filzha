@@ -48,13 +48,25 @@ class User extends Authenticatable
         ];
     }
 
+    public function scopeSearch($query, $search)
+    {
+        return $query->where('name', 'like', '%' . $search . '%')
+            ->orWhere('email', 'like', '%' . $search . '%');
+
+    }
+    
     public function headoffamily()
     {
-        return $this->hasOne->(HeadOfFamily::class);
+        return $this->hasOne(HeadOfFamily::class); 
     }
 
      public function familymember()
     {
-        return $this->hasOne->(FamilyMember::class);
+        return $this->hasOne(FamilyMember::class);
+    }
+
+    public function developmentApplicants()
+    {
+        return $this->hasMany(DevelopmentApplicant::class);
     }
 }
