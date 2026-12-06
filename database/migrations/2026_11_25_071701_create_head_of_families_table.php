@@ -14,11 +14,11 @@ return new class extends Migration
         Schema::create('head_of_families', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->uuid('user_id');
-            $table->foreign('usser_id')->references('id')->on('users');
+            $table->foreign('user_id')->references('id')->on('users');
 
             $table->string('profile_picture');
             $table->integer('identity_number');
-            $table->gender('enum', ['male', 'female']);
+            $table->enum('gender', ['male', 'female']);
             $table->date('date_of_birth');
             $table->string('phone_number');
             $table->string('occupation');
